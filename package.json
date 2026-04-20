@@ -1,0 +1,11 @@
+{
+  "name": "webrtc-demo",
+  "version": "1.0.0",
+  "description": "WebRTC 学习与演示项目",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ws": "8.18.0"
+  }
+}

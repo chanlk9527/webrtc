@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WebRTC 学习演示</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 加入房间 -->
+  <div id="join-screen" class="screen">
+    <div class="join-card">
+      <h1>🎥 WebRTC 演示</h1>
+      <p class="subtitle">学习 WebRTC 点对点通信</p>
+      <div class="form-group">
+        <label for="room-input">房间名</label>
+        <input type="text" id="room-input" placeholder="输入房间名" value="demo">
+      </div>
+      <div class="form-group">
+        <label for="name-input">你的昵称</label>
+        <input type="text" id="name-input" placeholder="输入昵称">
+      </div>
+      <button id="join-btn" class="btn btn-primary">加入房间</button>
+
+      <div class="info-section">
+        <h3>📚 学习要点</h3>
+        <ul>
+          <li><strong>信令 (Signaling)</strong> — 通过 WebSocket 交换 SDP 和 ICE 候选</li>
+          <li><strong>Offer/Answer</strong> — 协商媒体能力</li>
+          <li><strong>ICE</strong> — 发现网络路径，穿越 NAT</li>
+          <li><strong>DataChannel</strong> — 点对点数据传输</li>
+          <li><strong>MediaStream</strong> — 捕获摄像头/麦克风/屏幕</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 通话界面 -->
+  <div id="call-screen" class="screen hidden">
+    <div class="call-layout">
+      <!-- 视频区域 -->
+      <div class="video-area">
+        <div class="video-container">
+          <video id="local-video" autoplay muted playsinline></video>
+          <span class="video-label" id="local-label">我</span>
+        </div>
+        <div class="video-container">
+          <video id="remote-video" autoplay playsinline></video>
+          <span class="video-label" id="remote-label">等待对方加入...</span>
+        </div>
+      </div>
+
+      <!-- 控制栏 -->
+      <div class="controls">
+        <button id="toggle-audio" class="btn btn-control" title="切换麦克风">🎤</button>
+        <button id="toggle-video" class="btn btn-control" title="切换摄像头">📷</button>
+        <button id="share-screen" class="btn btn-control" title="共享屏幕">🖥️</button>
+        <button id="hang-up" class="btn btn-danger" title="挂断">📞</button>
+      </div>
+
+      <!-- 侧边栏：日志 + 聊天 -->
+      <div class="sidebar">
+        <!-- 标签切换 -->
+        <div class="tab-bar">
+          <button class="tab active" data-tab="log">📋 信令日志</button>
+          <button class="tab" data-tab="chat">💬 聊天</button>
+          <button class="tab" data-tab="stats">📊 状态</button>
+        </div>
+
+        <!-- 信令日志 -->
+        <div id="tab-log" class="tab-content active">
+          <div id="log" class="log-area"></div>
+        </div>
+
+        <!-- 聊天（DataChannel） -->
+        <div id="tab-chat" class="tab-content">
+          <div id="chat-messages" class="chat-area"></div>
+          <div class="chat-input-area">
+            <input type="text" id="chat-input" placeholder="输入消息（通过 DataChannel 发送）">
+            <button id="send-chat" class="btn btn-primary btn-sm">发送</button>
+          </div>
+        </div>
+
+        <!-- 连接状态 -->
+        <div id="tab-stats" class="tab-content">
+          <div id="stats-area" class="stats-area">
+            <p>等待连接建立...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
