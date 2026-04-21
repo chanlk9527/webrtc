@@ -44,6 +44,37 @@ body {
 }
 .form-group input:focus { border-color: #5b6abf; }
 
+.transport-mode {
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  background: #141428;
+  border: 1px solid #2a2a4a;
+  border-radius: 10px;
+}
+
+.toggle-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  color: #dfe3ff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.toggle-field input {
+  width: 16px;
+  height: 16px;
+  accent-color: #5b6abf;
+}
+
+.transport-mode-hint {
+  margin-top: 8px;
+  color: #9aa3d1;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
 .btn {
   padding: 10px 20px;
   border: none;
@@ -54,6 +85,10 @@ body {
 }
 .btn-primary { background: #5b6abf; color: white; width: 100%; }
 .btn-primary:hover { background: #6b7acf; }
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
 .btn-sm { padding: 6px 14px; font-size: 13px; width: auto; }
 .btn-control {
   background: #2a2a4a;
@@ -85,6 +120,32 @@ body {
   margin-top: 28px;
   padding-top: 20px;
   border-top: 1px solid #2a2a4a;
+}
+.network-hint {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.network-hint-loading {
+  background: rgba(91, 106, 191, 0.16);
+  border: 1px solid rgba(91, 106, 191, 0.35);
+  color: #cfd8ff;
+}
+.network-hint-ok {
+  background: rgba(88, 214, 141, 0.12);
+  border: 1px solid rgba(88, 214, 141, 0.35);
+  color: #c2f1d2;
+}
+.network-hint-warning {
+  background: rgba(240, 178, 122, 0.12);
+  border: 1px solid rgba(240, 178, 122, 0.3);
+  color: #ffd9b4;
+}
+.network-meta {
+  margin-top: 10px;
+  color: #b6bad4;
 }
 .info-section h3 { margin-bottom: 10px; font-size: 16px; }
 .info-section ul { list-style: none; }
@@ -258,3 +319,34 @@ body {
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: #2a2a4a; border-radius: 3px; }
+
+@media (max-width: 900px) {
+  body { overflow: auto; }
+  .screen { height: auto; min-height: 100vh; }
+  .join-card { padding: 28px 20px; }
+  .call-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+    height: auto;
+    min-height: 100vh;
+  }
+  .video-area {
+    flex-direction: column;
+    padding: 12px;
+  }
+  .video-container {
+    max-width: 100%;
+    width: 100%;
+  }
+  .controls {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .sidebar {
+    grid-column: 1;
+    grid-row: 3;
+    border-left: none;
+    border-top: 1px solid #2a2a4a;
+    min-height: 45vh;
+  }
+}

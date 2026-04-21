@@ -11,7 +11,7 @@
   <div id="join-screen" class="screen">
     <div class="join-card">
       <h1>🎥 WebRTC 演示</h1>
-      <p class="subtitle">学习 WebRTC 点对点通信</p>
+      <p class="subtitle">支持公网测试的点对点音视频演示</p>
       <div class="form-group">
         <label for="room-input">房间名</label>
         <input type="text" id="room-input" placeholder="输入房间名" value="demo">
@@ -20,16 +20,26 @@
         <label for="name-input">你的昵称</label>
         <input type="text" id="name-input" placeholder="输入昵称">
       </div>
-      <button id="join-btn" class="btn btn-primary">加入房间</button>
+      <div class="transport-mode">
+        <label class="toggle-field" for="force-relay-toggle">
+          <input type="checkbox" id="force-relay-toggle">
+          <span>强制 TURN 转发（relay only）</span>
+        </label>
+        <p id="transport-mode-hint" class="transport-mode-hint"></p>
+      </div>
+      <button id="join-btn" class="btn btn-primary" disabled>加载配置中...</button>
+      <div id="network-hint" class="network-hint network-hint-loading">正在读取公网测试配置...</div>
 
       <div class="info-section">
-        <h3>📚 学习要点</h3>
+        <h3>📚 公网测试要点</h3>
         <ul>
+          <li><strong>HTTPS</strong> — 手机浏览器必须通过 HTTPS 域名访问，才能打开摄像头和麦克风</li>
+          <li><strong>TURN</strong> — 公网复杂网络下建议配置 TURN，提高连通率</li>
           <li><strong>信令 (Signaling)</strong> — 通过 WebSocket 交换 SDP 和 ICE 候选</li>
           <li><strong>Offer/Answer</strong> — 协商媒体能力</li>
           <li><strong>ICE</strong> — 发现网络路径，穿越 NAT</li>
           <li><strong>DataChannel</strong> — 点对点数据传输</li>
-          <li><strong>MediaStream</strong> — 捕获摄像头/麦克风/屏幕</li>
+          <li><strong>MediaStream</strong> — 捕获摄像头/麦克风；手机端屏幕共享取决于浏览器支持</li>
         </ul>
       </div>
     </div>
